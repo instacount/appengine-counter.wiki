@@ -18,4 +18,6 @@ Last but not least, one might think it acceptable to allow shards to go negative
 
 Potentially, some logic could be written to detect when a counter has become negative and collapse its shard values to all be zero.  However, in order to accomplish this, the counter would need to be taken offline for a period of time in order to accommodate the shard collapse.
 
+Additionally, a poor-man's negative counter could be accomplished by an external client who composes two sharded counters together (one representing positive increments and one representing negative increments, with the sum being the total count, possibly negative).  
+
 `A Final Note: If negative-value counter shard amounts were truly desired, some code could plausibly be written to take a 0 result from memcache, then set the value to signed 64-bit max (2^63 - 1), then increment one more time to force the value to wrap-around to signed 64-bit min (-2^63 ), and then increment from there to get a successively smaller negative number until the counter reaches -1.  However, further testing would need to be done since memcache actually uses a String representation internally, and it's not clear from the documentation whether incrementing or decrementing would be required on a negative signed 64-bit number encoded as a String.`
