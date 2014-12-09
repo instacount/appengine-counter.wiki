@@ -2,7 +2,7 @@
 
 If you investigate the current design of [appengine-counter](/theupswell/appengine-counter), you'll notice that a given counter is not allowed to "go negative", meaning its count is not allowed to travel below zero.  This is primarily a fallout of memcache not easily being able to decrement past 0 without extra work.  From the memcache javadoc:
 
-`"_To facilitate use as an atomic countdown, incrementing by a negative value (i.e. decrementing) will not go below zero: incrementing 2 by -5 will return 0, not -3_."`
+> To facilitate use as an atomic countdown, incrementing by a negative value (i.e. decrementing) will not go below zero: incrementing 2 by -5 will return 0, not -3.
 
 Because of this, decrement operations attempt to decrement a shard by the specified count.  Failing that, another shard is picked and a decrement is attempted until either all shards have been decremented by some amount, or until no more counts are available.
 
@@ -12,4 +12,4 @@ If the counter itself is not allowed to go negative, then reducing any given sha
 
 Thus, by mandating that individual counter shards may not holds negative amounts, we force ourselves to not allow overall counter counts to become negative.  The drawback to this is obvious - no negative overall counts, but the benefit is that we can effectively guarantee an eventually consistent counter that can move up and down, so long as the overall counter total is positive.
 
-_**A Final Note**_: If negative shards were truly desired, some code could plausibly be written to take a 0 result from memcache, then set the value to signed 64-bit max ( 2^63 - 1), then increment one more time to force the value to wrap-around to signed 64-bit min (-2^63 ), and then increment from there to get a successively smaller negative number until the counter reaches -1.  However, further testing would need to be done since memcache actually uses a String representation internally.
+`_**A Final Note**_: If negative shards were truly desired, some code could plausibly be written to take a 0 result from memcache, then set the value to signed 64-bit max ( 2^63 - 1), then increment one more time to force the value to wrap-around to signed 64-bit min (-2^63 ), and then increment from there to get a successively smaller negative number until the counter reaches -1.  However, further testing would need to be done since memcache actually uses a String representation internally.`
