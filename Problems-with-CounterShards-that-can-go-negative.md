@@ -1,6 +1,6 @@
 # Potential Problems and Notes with CounterShards that can go Negative (below zero)
 
-If you investigate the current design of [appengine-counter](/theupswell/appengine-counter), you'll notice that a given counter is not allowed to "go negative", meaning its overall count (i.e., the sum total of all counter shards) is not allowed to be a number less than zero.  At first glance, this might seem to primarily be a fallout of memcache not easily being able to decrement past 0 without extra work.  From the memcache javadoc:
+If you investigate the current design of [appengine-counter](/theupswell/appengine-counter) version 1.x, you'll notice that a given counter is not allowed to "go negative", meaning its overall count (i.e., the sum total of all counter shards) is not allowed to be a number less than zero.  At first glance, this might seem to primarily be a fallout of memcache not easily being able to decrement past 0 without extra work.  From the memcache javadoc:
 
 > To facilitate use as an atomic countdown, incrementing (memcache values) by a negative value (i.e. decrementing) will not go below zero: incrementing 2 by -5 will return 0, not -3.
 
