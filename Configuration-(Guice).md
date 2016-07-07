@@ -1,4 +1,4 @@
-## Guice: Configuration using Annotations
+## Configuration using Annotations
 
 To utilize the a default configuration of the <b>ShardedCounterService</b> with Guice, add the following methods to one of your Guice modules:
 
@@ -66,7 +66,7 @@ Don't forget to wire Objectify into Guice:
 
 For a more complete example of wiring Guice and Objectify, see the <a href="https://github.com/stickfigure/motomapia">Motomapia Source</a>. 
 
-Guice: Programmatic Configuring without Annotations
+Programmatic Configuring without Annotations
 -------
 To utilize the default configuration of <b>ShardedCounterService</b> with Guice (without using Guice Annotations), add the following classes to your project to create Providers for the ShardedCounterServiceConfiguration, MemcacheService, and ShardedCounterService:
 
