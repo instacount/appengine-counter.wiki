@@ -1,5 +1,4 @@
 # Getting Started
-
 Appengine-counter can be found in maven-central.  To use it in your project, include the following dependency information:
 
     <dependency>
