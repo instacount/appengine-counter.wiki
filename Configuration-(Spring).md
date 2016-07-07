@@ -1,4 +1,4 @@
-## Spring: Default Setup
+## Spring: Default Configuration
 To utilize the ShardedCounterService with Spring, use the following glue code to provide a default configuration:
 
 	<bean id="shardedCounterService"
