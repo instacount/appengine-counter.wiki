@@ -78,6 +78,7 @@ Or, using JavaConfig:
 
     @Config
     public class AppengineCounterConfig {
+        
         @Bean
         MemcachService memcacheService(){
             return MemcacheServiceFactory.getMemcacheService();
