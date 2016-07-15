@@ -1,6 +1,16 @@
 # Getting Started
 Appengine-counter can be found in maven-central.  To use it in your project, include the following dependency information:
 
+### Current Release
+    <dependency>
+        <groupId>com.theupswell.appengine.counter</groupId>
+        <artifactId>appengine-counter</artifactId>
+        <version>2.0.1</version>
+    </dependency>
+
+### Development Release
+The appengine-counter project has recently been transferred to a new package structure which will be released to maven central shortly.
+
     <dependency>
     	<groupId>io.instacount.appengine.counter</groupId>
 		<artifactId>appengine-counter</artifactId>
