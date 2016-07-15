@@ -2,6 +2,11 @@ Appengine-counter relies on an instance of [ShardedCounterService](https://githu
 
 _This page assumes you have properly configured appengine-counter.  If you need more details about setup or configuration please see the [Getting Started](https://github.com/instacount/appengine-counter/wiki/Getting-Started) page._
 
+## Construct a ShardedCounterService
+First, you'll want to construct an instance of [ShardedCounterService](https://github.com/instacount/appengine-counter/blob/master/src/main/java/io/instacount/appengine/counter/service/ShardedCounterService.java).  There are several ways to do this, but the most straightforward is as follows:
+
+    final ShardedCounterService shardedCounterService = new ShardedCounterServiceImpl();
+
 ## Create a Counter
 To create a counter, use the CounterService like this:
 
