@@ -49,3 +49,6 @@ To utilize the ShardedCounterService with Spring, [see here](https://github.com/
 
 ## Guice Setup
 To utilize the ShardedCounterService with Guice, [see here](https://github.com/instacount/appengine-counter/wiki/Configuration-(Guice)).
+
+## Usage
+To use appengine-counter, [see here](https://github.com/instacount/appengine-counter/wiki/Appengine-Counter-Usage).
